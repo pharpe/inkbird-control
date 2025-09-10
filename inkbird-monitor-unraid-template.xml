@@ -1,0 +1,82 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>INKBIRD-Monitor</Name>
+  <Repository>inkbird-monitor:latest</Repository>
+  <Registry>https://hub.docker.com/</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/your-repo/inkbird-monitor</Support>
+  <Project>https://github.com/your-repo/inkbird-monitor</Project>
+  <Overview>INKBIRD ISC-027BW BBQ Smoker Monitor - Web dashboard for monitoring and controlling INKBIRD BBQ smoker temperature controllers using Tuya IoT protocol. Features real-time monitoring, alarm status, device control, and data logging.</Overview>
+  <Category>HomeAutomation:</Category>
+  <WebUI>http://[IP]:[PORT:8080]</WebUI>
+  <TemplateURL/>
+  <Icon>https://raw.githubusercontent.com/your-repo/inkbird-monitor/main/icon.png</Icon>
+  <ExtraParams>--restart=unless-stopped</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled></DateInstalled>
+  <DonateText/>
+  <DonateLink/>
+  <Description>INKBIRD ISC-027BW BBQ Smoker Monitor - Web dashboard for monitoring and controlling INKBIRD BBQ smoker temperature controllers using Tuya IoT protocol. Features real-time monitoring, alarm status, device control, and data logging.</Description>
+  <Networking>
+    <Mode>bridge</Mode>
+    <Publish>
+      <Port>
+        <HostPort>8080</HostPort>
+        <ContainerPort>5000</ContainerPort>
+        <Protocol>tcp</Protocol>
+      </Port>
+    </Publish>
+  </Networking>
+  <Data>
+    <Volume>
+      <HostDir>/mnt/user/appdata/inkbird-monitor</HostDir>
+      <ContainerDir>/app/data</ContainerDir>
+      <Mode>rw</Mode>
+    </Volume>
+  </Data>
+  <Environment>
+    <Variable>
+      <Value>192.168.1.170</Value>
+      <Name>INKBIRD_IP</Name>
+      <Mode/>
+    </Variable>
+    <Variable>
+      <Value>ebe68bf20a45e83945l5q6</Value>
+      <Name>DEVICE_ID</Name>
+      <Mode/>
+    </Variable>
+    <Variable>
+      <Value>MiPEx}<M:Zj@8<X!</Value>
+      <Name>LOCAL_KEY</Name>
+      <Mode/>
+    </Variable>
+    <Variable>
+      <Value>3.4</Value>
+      <Name>PROTOCOL_VERSION</Name>
+      <Mode/>
+    </Variable>
+    <Variable>
+      <Value>60</Value>
+      <Name>DATA_LOG_INTERVAL</Name>
+      <Mode/>
+    </Variable>
+    <Variable>
+      <Value>inkbird-secret-key</Value>
+      <Name>SECRET_KEY</Name>
+      <Mode/>
+    </Variable>
+  </Environment>
+  <Labels/>
+  <Config Name="WebUI Port" Target="5000" Default="8080" Mode="tcp" Description="Port for web interface" Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+  <Config Name="Data Storage" Target="/app/data" Default="/mnt/user/appdata/inkbird-monitor" Mode="rw" Description="Path to store database and logs" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/inkbird-monitor</Config>
+  <Config Name="INKBIRD IP Address" Target="INKBIRD_IP" Default="192.168.1.170" Mode="" Description="IP address of your INKBIRD device on the network" Type="Variable" Display="always" Required="true" Mask="false">192.168.1.170</Config>
+  <Config Name="Device ID" Target="DEVICE_ID" Default="ebe68bf20a45e83945l5q6" Mode="" Description="Tuya device ID (found in ADB logs or APK analysis)" Type="Variable" Display="always" Required="true" Mask="false">ebe68bf20a45e83945l5q6</Config>
+  <Config Name="Local Key" Target="LOCAL_KEY" Default="MiPEx}<M:Zj@8<X!" Mode="" Description="Tuya local encryption key (found in ADB logs)" Type="Variable" Display="always" Required="true" Mask="true">MiPEx}<M:Zj@8<X!</Config>
+  <Config Name="Protocol Version" Target="PROTOCOL_VERSION" Default="3.4" Mode="" Description="Tuya protocol version (usually 3.4 for INKBIRD)" Type="Variable" Display="advanced" Required="false" Mask="false">3.4</Config>
+  <Config Name="Data Log Interval" Target="DATA_LOG_INTERVAL" Default="60" Mode="" Description="How often to log data in seconds" Type="Variable" Display="advanced" Required="false" Mask="false">60</Config>
+  <Config Name="Secret Key" Target="SECRET_KEY" Default="inkbird-secret-key" Mode="" Description="Flask application secret key" Type="Variable" Display="advanced" Required="false" Mask="true">inkbird-secret-key</Config>
+</Container>

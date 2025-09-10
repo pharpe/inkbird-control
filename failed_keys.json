@@ -1,0 +1,58 @@
+[
+  {
+    "key": "1111111111111111",
+    "result": "connection_error"
+  },
+  {
+    "key": "f1d4d26348a1f8e5",
+    "result": "connection_error"
+  },
+  {
+    "key": "0c6b2f49c6976dde",
+    "result": "connection_error"
+  },
+  {
+    "key": "1234567890123456",
+    "result": "connection_error"
+  },
+  {
+    "key": "0000D8C80CEB0832",
+    "result": "connection_error"
+  },
+  {
+    "key": "fedcba0987654321",
+    "result": "connection_error"
+  },
+  {
+    "key": "a0a82c7798bc49b3",
+    "result": "connection_error"
+  },
+  {
+    "key": "abcdef1234567890",
+    "result": "connection_error"
+  },
+  {
+    "key": "D8C80CEB0832",
+    "result": "error: Check device key or version"
+  },
+  {
+    "key": "0000000000000000",
+    "result": "connection_error"
+  },
+  {
+    "key": "2e00381e2e9b70f5",
+    "result": "connection_error"
+  },
+  {
+    "key": "0000d8c80ceb0832",
+    "result": "connection_error"
+  },
+  {
+    "key": "0123456789abcdef",
+    "result": "connection_error"
+  },
+  {
+    "key": "d8c80ceb0832",
+    "result": "error: Check device key or version"
+  }
+]

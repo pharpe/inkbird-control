@@ -1,0 +1,94 @@
+{
+  "title": "INKBIRD Local Key Network Interception Guide",
+  "overview": "Since we've exhausted static analysis, we need to capture the local key from live app traffic",
+  "current_status": {
+    "device_communication": "\u2705 Working (device responds to Tuya protocol)",
+    "device_id": "\u2705 Confirmed (d8c80ceb0832)",
+    "tuya_credentials": "\u2705 Found (nyfyxycreykp7jp4e593)",
+    "missing": "\ud83d\udd11 Tuya Local Key (16-character hex string)"
+  },
+  "methods": [
+    {
+      "method": "Charles Proxy (Recommended)",
+      "difficulty": "Medium",
+      "description": "Intercept HTTPS traffic from INKBIRD app",
+      "steps": [
+        "1. Install Charles Proxy on your computer",
+        "2. Configure your phone to use Charles as HTTP proxy",
+        "3. Install Charles SSL certificate on your phone",
+        "4. Start recording in Charles",
+        "5. Open INKBIRD app and connect to device",
+        "6. Look for API calls containing 'localKey', 'local_key', or device configuration",
+        "7. The key will be in JSON responses from Tuya servers"
+      ],
+      "what_to_look_for": [
+        "API calls to *.tuyaeu.com, *.tuyaus.com, *.tuyacn.com",
+        "JSON responses containing device configuration",
+        "Fields named 'localKey', 'local_key', 'deviceKey', or similar",
+        "16-character hex strings in device data"
+      ]
+    },
+    {
+      "method": "Android ADB Logcat",
+      "difficulty": "Easy",
+      "description": "Monitor Android debug logs while app runs",
+      "steps": [
+        "1. Enable Developer Options and USB Debugging on your phone",
+        "2. Connect phone to computer via USB",
+        "3. Run: adb logcat | grep -i 'key\\|tuya\\|inkbird'",
+        "4. Open INKBIRD app and connect to device",
+        "5. Watch logs for local key values"
+      ],
+      "command": "adb logcat | grep -i 'key\\|tuya\\|inkbird\\|localkey'"
+    },
+    {
+      "method": "Wireshark Network Capture",
+      "difficulty": "Hard",
+      "description": "Capture all network traffic during app connection",
+      "steps": [
+        "1. Install Wireshark on your computer",
+        "2. Start packet capture on your network interface",
+        "3. Filter for traffic to/from your phone's IP",
+        "4. Open INKBIRD app and connect to device",
+        "5. Stop capture and analyze HTTPS traffic",
+        "6. Look for TLS handshakes and encrypted payloads"
+      ],
+      "note": "HTTPS traffic will be encrypted, but you might see device IDs and endpoints"
+    },
+    {
+      "method": "Android App Data Extraction",
+      "difficulty": "Hard",
+      "description": "Extract local key from app's stored data",
+      "steps": [
+        "1. Root your Android device (requires unlocked bootloader)",
+        "2. Use adb shell to access /data/data/com.inkbird.inkbirdapp/",
+        "3. Look in shared_prefs/ for XML files containing device config",
+        "4. Check databases/ for SQLite files with device data",
+        "5. Search for local key in stored configuration"
+      ],
+      "paths_to_check": [
+        "/data/data/com.inkbird.inkbirdapp/shared_prefs/",
+        "/data/data/com.inkbird.inkbirdapp/databases/",
+        "/data/data/com.inkbird.inkbirdapp/files/"
+      ]
+    }
+  ],
+  "automation_scripts": {
+    "adb_logging": "adb logcat | grep -i 'key\\|tuya\\|inkbird' | tee inkbird_logs.txt",
+    "network_monitoring": "sudo tcpdump -i any host 192.168.1.170 -w inkbird_traffic.pcap",
+    "charles_setup": "Configure proxy at 192.168.1.XXX:8888 in phone WiFi settings"
+  },
+  "expected_local_key_format": {
+    "length": 16,
+    "format": "hexadecimal",
+    "example": "a1b2c3d4e5f6789a",
+    "case": "usually lowercase",
+    "context": "Will appear in device configuration JSON from Tuya API"
+  },
+  "once_key_found": [
+    "1. Test key with: python test_single_key.py YOUR_KEY_HERE",
+    "2. If successful, build MQTT client and web dashboard",
+    "3. Implement continuous monitoring and logging",
+    "4. Set up alerts and automation"
+  ]
+}

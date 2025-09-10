@@ -1,0 +1,10 @@
+{
+  "device_id": "d8c80ceb0832",
+  "local_key": "1234567890123456",
+  "ip": "192.168.1.170",
+  "status": {
+    "Error": "Network Error: Unable to Connect",
+    "Err": "901",
+    "Payload": null
+  }
+}

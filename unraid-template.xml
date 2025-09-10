@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>INKBIRD-Monitor</Name>
+  <Repository>inkbird-monitor:latest</Repository>
+  <Registry>https://github.com/your-username/inkbird-monitor</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/your-username/inkbird-monitor</Support>
+  <Project>https://github.com/your-username/inkbird-monitor</Project>
+  <Overview>Real-time monitoring and control dashboard for INKBIRD ISC-027BW BBQ smoker temperature controller. Features continuous data logging, web-based dashboard, temperature alerts, and fan control.</Overview>
+  <Category>HomeAutomation:</Category>
+  <WebUI>http://[IP]:[PORT:5000]</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/your-username/inkbird-monitor/main/unraid-template.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/your-username/inkbird-monitor/main/icon.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled>1757300000</DateInstalled>
+  <DonateText>If you find this useful, consider buying me a coffee!</DonateText>
+  <DonateLink>https://www.buymeacoffee.com/inkbird-monitor</DonateLink>
+  <Description>
+    INKBIRD Monitor provides a comprehensive web-based dashboard for your INKBIRD ISC-027BW BBQ smoker controller.&#xD;
+    &#xD;
+    Features:&#xD;
+    - Real-time temperature monitoring&#xD;
+    - Historical data charts and logging&#xD;
+    - Device control and fan speed adjustment&#xD;
+    - Alert notifications and automation&#xD;
+    - Mobile-responsive web interface&#xD;
+    - SQLite database for data persistence&#xD;
+    - Automatic device reconnection&#xD;
+    &#xD;
+    Perfect replacement for the phone app that stops working when screen sleeps!
+  </Description>
+  <Networking>
+    <Mode>bridge</Mode>
+    <Publish>
+      <Port>
+        <HostPort>5000</HostPort>
+        <ContainerPort>5000</ContainerPort>
+        <Protocol>tcp</Protocol>
+      </Port>
+    </Publish>
+  </Networking>
+  <Data>
+    <Volume>
+      <HostDir>/mnt/user/appdata/inkbird-monitor</HostDir>
+      <ContainerDir>/app/data</ContainerDir>
+      <Mode>rw</Mode>
+    </Volume>
+  </Data>
+  <Environment>
+    <Variable>
+      <Value>192.168.1.170</Value>
+      <Name>INKBIRD_IP</Name>
+      <Mode/>
+    </Variable>
+    <Variable>
+      <Value>ebe68bf20a45e83945l5q6</Value>
+      <Name>DEVICE_ID</Name>
+      <Mode/>
+    </Variable>
+    <Variable>
+      <Value>MiPEx}&lt;M:Zj@8&lt;X!</Value>
+      <Name>LOCAL_KEY</Name>
+      <Mode/>
+    </Variable>
+    <Variable>
+      <Value>3.4</Value>
+      <Name>PROTOCOL_VERSION</Name>
+      <Mode/>
+    </Variable>
+    <Variable>
+      <Value>30</Value>
+      <Name>DATA_LOG_INTERVAL</Name>
+      <Mode/>
+    </Variable>
+    <Variable>
+      <Value>change-me-to-random-string</Value>
+      <Name>SECRET_KEY</Name>
+      <Mode/>
+    </Variable>
+  </Environment>
+  <Labels/>
+  <Config Name="Web UI Port" Target="5000" Default="5000" Mode="tcp" Description="Port for web interface" Type="Port" Display="always" Required="true" Mask="false">5000</Config>
+  <Config Name="Data Directory" Target="/app/data" Default="/mnt/user/appdata/inkbird-monitor" Mode="rw" Description="Directory for database and logs" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/inkbird-monitor</Config>
+  <Config Name="INKBIRD IP Address" Target="INKBIRD_IP" Default="192.168.1.170" Mode="" Description="IP address of your INKBIRD device" Type="Variable" Display="always" Required="true" Mask="false">192.168.1.170</Config>
+  <Config Name="Device ID" Target="DEVICE_ID" Default="ebe68bf20a45e83945l5q6" Mode="" Description="Device ID from app analysis" Type="Variable" Display="always" Required="true" Mask="false">ebe68bf20a45e83945l5q6</Config>
+  <Config Name="Local Key" Target="LOCAL_KEY" Default="MiPEx}&lt;M:Zj@8&lt;X!" Mode="" Description="Local encryption key from app analysis" Type="Variable" Display="always" Required="true" Mask="true">MiPEx}&lt;M:Zj@8&lt;X!</Config>
+  <Config Name="Protocol Version" Target="PROTOCOL_VERSION" Default="3.4" Mode="" Description="Tuya protocol version" Type="Variable" Display="advanced" Required="false" Mask="false">3.4</Config>
+  <Config Name="Data Log Interval" Target="DATA_LOG_INTERVAL" Default="30" Mode="" Description="Seconds between data collection" Type="Variable" Display="advanced" Required="false" Mask="false">30</Config>
+  <Config Name="Secret Key" Target="SECRET_KEY" Default="change-me-to-random-string" Mode="" Description="Flask secret key for sessions" Type="Variable" Display="advanced" Required="false" Mask="true">change-me-to-random-string</Config>
+</Container>

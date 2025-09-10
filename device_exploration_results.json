@@ -1,0 +1,60 @@
+{
+  "timestamp": "2025-09-07T22:25:50.244494",
+  "basic_status": {
+    "dps": {
+      "108": 3088,
+      "120": false
+    }
+  },
+  "dps_discovery": {
+    "108": null,
+    "120": null
+  },
+  "multiple_readings": [
+    {
+      "timestamp": "2025-09-07T22:25:05.491325",
+      "reading": 1,
+      "dps": {
+        "108": 3088,
+        "120": false
+      }
+    },
+    {
+      "timestamp": "2025-09-07T22:25:15.514988",
+      "reading": 2,
+      "dps": {
+        "108": 3088,
+        "120": false
+      }
+    },
+    {
+      "timestamp": "2025-09-07T22:25:25.541831",
+      "reading": 3,
+      "dps": {
+        "108": 3088,
+        "120": false
+      }
+    },
+    {
+      "timestamp": "2025-09-07T22:25:35.565357",
+      "reading": 4,
+      "dps": {
+        "108": 3088,
+        "120": false
+      }
+    },
+    {
+      "timestamp": "2025-09-07T22:25:45.586630",
+      "reading": 5,
+      "dps": {
+        "108": 3088,
+        "120": false
+      }
+    }
+  ],
+  "device_config": {
+    "device_id": "ebe68bf20a45e83945l5q6",
+    "ip": "192.168.1.170",
+    "protocol": 3.4
+  }
+}

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INKBIRD Monitor Dashboard</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        .status-connected {
+            background-color: #4CAF50;
+        }
+
+        .status-disconnected {
+            background-color: #f44336;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: #fff;
+            font-size: 1.3rem;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+
+        .metric-label {
+            font-weight: bold;
+        }
+
+        .metric-value {
+            font-size: 1.2rem;
+            color: #4CAF50;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 20px 0;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1976D2;
+        }
+
+        .btn-danger {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #d32f2f;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .input-group input {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+
+        .log-container {
+            max-height: 300px;
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+
+        .log-entry {
+            margin: 5px 0;
+            padding: 5px;
+            border-left: 3px solid #4CAF50;
+            padding-left: 10px;
+        }
+
+        .log-error {
+            border-left-color: #f44336;
+            color: #ffcdd2;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔥 INKBIRD Monitor</h1>
+            <div id="connection-status">
+                <span class="status-badge status-disconnected" id="status-badge">Connecting...</span>
+            </div>
+            <div id="last-update">Last Update: Never</div>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Device Status Card -->
+            <div class="card">
+                <h3>📊 Device Status</h3>
+                <div class="metric">
+                    <span class="metric-label">Connection:</span>
+                    <span class="metric-value" id="device-connection">Unknown</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">DPS 108 (Alarm):</span>
+                    <span class="metric-value" id="dps-108">--</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">DPS 120 (Status):</span>
+                    <span class="metric-value" id="dps-120">--</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Raw Data:</span>
+                    <span class="metric-value" id="raw-data" style="font-size: 0.9rem; word-break: break-all;">--</span>
+                </div>
+            </div>
+
+            <!-- Controls Card -->
+            <div class="card">
+                <h3>🎛️ Device Controls</h3>
+                <div class="input-group">
+                    <label for="dps-input">DPS ID:</label>
+                    <input type="number" id="dps-input" placeholder="108" value="120">
+                </div>
+                <div class="input-group">
+                    <label for="value-input">Value:</label>
+                    <input type="text" id="value-input" placeholder="true/false or number">
+                </div>
+                <div class="controls">
+                    <button class="btn btn-primary" onclick="sendCommand()">Send Command</button>
+                    <button class="btn btn-primary" onclick="refreshData()">Refresh Data</button>
+                </div>
+                <div id="command-result" style="margin-top: 10px;"></div>
+            </div>
+
+            <!-- Historical Data Chart -->
+            <div class="card" style="grid-column: 1 / -1;">
+                <h3>📈 Historical Data</h3>
+                <div class="chart-container">
+                    <canvas id="historyChart"></canvas>
+                </div>
+                <div class="controls">
+                    <button class="btn btn-primary" onclick="loadHistory(1)">Last 1 Hour</button>
+                    <button class="btn btn-primary" onclick="loadHistory(6)">Last 6 Hours</button>
+                    <button class="btn btn-primary" onclick="loadHistory(24)">Last 24 Hours</button>
+                </div>
+            </div>
+
+            <!-- Activity Log -->
+            <div class="card">
+                <h3>📋 Activity Log</h3>
+                <div class="log-container" id="activity-log">
+                    <div class="log-entry">System starting...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // WebSocket connection
+        const socket = io();
+        
+        // Chart instance
+        let historyChart;
+        
+        // Initialize chart
+        function initChart() {
+            const ctx = document.getElementById('historyChart').getContext('2d');
+            historyChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [
+                        {
+                            label: 'DPS 108 (Alarm)',
+                            data: [],
+                            borderColor: 'rgb(255, 99, 132)',
+                            backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                            tension: 0.1
+                        },
+                        {
+                            label: 'DPS 120 (Status)',
+                            data: [],
+                            borderColor: 'rgb(54, 162, 235)',
+                            backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                            tension: 0.1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: 'white'
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: {
+                                color: 'white'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.2)'
+                            }
+                        },
+                        y: {
+                            ticks: {
+                                color: 'white'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.2)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Socket event handlers
+        socket.on('connect', function() {
+            updateConnectionStatus(true);
+            addLogEntry('Connected to INKBIRD Monitor', false);
+        });
+        
+        socket.on('disconnect', function() {
+            updateConnectionStatus(false);
+            addLogEntry('Disconnected from server', true);
+        });
+        
+        socket.on('data_update', function(data) {
+            updateDashboard(data);
+        });
+        
+        // Update connection status
+        function updateConnectionStatus(connected) {
+            const badge = document.getElementById('status-badge');
+            if (connected) {
+                badge.textContent = 'Connected';
+                badge.className = 'status-badge status-connected';
+            } else {
+                badge.textContent = 'Disconnected';
+                badge.className = 'status-badge status-disconnected';
+            }
+        }
+        
+        // Update dashboard with new data
+        function updateDashboard(data) {
+            document.getElementById('last-update').textContent = `Last Update: ${new Date(data.timestamp).toLocaleString()}`;
+            
+            // Device connection status
+            const deviceStatus = document.getElementById('device-connection');
+            deviceStatus.textContent = data.connected ? 'Connected' : 'Disconnected';
+            deviceStatus.style.color = data.connected ? '#4CAF50' : '#f44336';
+            
+            // DPS values
+            if (data.dps) {
+                document.getElementById('dps-108').textContent = data.dps['108'] || '--';
+                document.getElementById('dps-120').textContent = data.dps['120'] !== undefined ? data.dps['120'].toString() : '--';
+                document.getElementById('raw-data').textContent = JSON.stringify(data.dps);
+            }
+            
+            // Add to log
+            if (data.connected) {
+                addLogEntry(`Data received: ${JSON.stringify(data.dps)}`, false);
+            } else if (data.error) {
+                addLogEntry(`Error: ${data.error}`, true);
+            }
+        }
+        
+        // Add entry to activity log
+        function addLogEntry(message, isError) {
+            const log = document.getElementById('activity-log');
+            const entry = document.createElement('div');
+            entry.className = isError ? 'log-entry log-error' : 'log-entry';
+            entry.textContent = `${new Date().toLocaleTimeString()} - ${message}`;
+            
+            log.insertBefore(entry, log.firstChild);
+            
+            // Keep only last 50 entries
+            while (log.children.length > 50) {
+                log.removeChild(log.lastChild);
+            }
+        }
+        
+        // Send command to device
+        async function sendCommand() {
+            const dpsId = document.getElementById('dps-input').value;
+            const value = document.getElementById('value-input').value;
+            
+            if (!dpsId || !value) {
+                alert('Please enter both DPS ID and value');
+                return;
+            }
+            
+            // Parse value
+            let parsedValue = value;
+            if (value.toLowerCase() === 'true') parsedValue = true;
+            else if (value.toLowerCase() === 'false') parsedValue = false;
+            else if (!isNaN(value)) parsedValue = Number(value);
+            
+            try {
+                const response = await fetch('/api/command', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        dps_id: parseInt(dpsId),
+                        value: parsedValue
+                    })
+                });
+                
+                const result = await response.json();
+                const resultDiv = document.getElementById('command-result');
+                
+                if (result.success) {
+                    resultDiv.innerHTML = `<div style="color: #4CAF50;">✅ Command sent successfully</div>`;
+                    addLogEntry(`Command sent: DPS ${dpsId} = ${value}`, false);
+                } else {
+                    resultDiv.innerHTML = `<div style="color: #f44336;">❌ Command failed: ${result.error}</div>`;
+                    addLogEntry(`Command failed: ${result.error}`, true);
+                }
+                
+                // Clear result after 5 seconds
+                setTimeout(() => {
+                    resultDiv.innerHTML = '';
+                }, 5000);
+                
+            } catch (error) {
+                addLogEntry(`Command error: ${error}`, true);
+            }
+        }
+        
+        // Refresh data
+        async function refreshData() {
+            try {
+                const response = await fetch('/api/status');
+                const data = await response.json();
+                updateDashboard(data);
+                addLogEntry('Data refreshed manually', false);
+            } catch (error) {
+                addLogEntry(`Refresh error: ${error}`, true);
+            }
+        }
+        
+        // Load historical data
+        async function loadHistory(hours) {
+            try {
+                const response = await fetch(`/api/history?hours=${hours}`);
+                const history = await response.json();
+                
+                const labels = [];
+                const dps108Data = [];
+                const dps120Data = [];
+                
+                history.reverse().forEach(entry => {
+                    labels.push(new Date(entry.timestamp).toLocaleTimeString());
+                    dps108Data.push(entry.data['108'] || null);
+                    dps120Data.push(entry.data['120'] !== undefined ? (entry.data['120'] ? 1 : 0) : null);
+                });
+                
+                historyChart.data.labels = labels;
+                historyChart.data.datasets[0].data = dps108Data;
+                historyChart.data.datasets[1].data = dps120Data;
+                historyChart.update();
+                
+                addLogEntry(`Loaded ${history.length} historical data points (${hours}h)`, false);
+                
+            } catch (error) {
+                addLogEntry(`History load error: ${error}`, true);
+            }
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initChart();
+            loadHistory(1); // Load last hour by default
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  inkbird-monitor:
+    build: .
+    container_name: inkbird-monitor
+    restart: unless-stopped
+    
+    ports:
+      - "8086:5000"  # Map to port 8086 - available port
+    
+    volumes:
+      - inkbird-data:/app/data
+      - /etc/localtime:/etc/localtime:ro
+    
+    environment:
+      # INKBIRD Device Configuration
+      - INKBIRD_IP=192.168.1.170
+      - DEVICE_ID=ebe68bf20a45e83945l5q6
+      - LOCAL_KEY=MiPEx}<M:Zj@8<X!
+      - PROTOCOL_VERSION=3.4
+      
+      # Monitoring Configuration
+      - DATA_LOG_INTERVAL=60
+      - SECRET_KEY=your-secret-key-here
+    
+    networks:
+      - inkbird-network
+    
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
+networks:
+  inkbird-network:
+    driver: bridge
+
+volumes:
+  inkbird-data:
+    driver: local

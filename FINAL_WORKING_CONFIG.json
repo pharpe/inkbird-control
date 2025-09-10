@@ -1,0 +1,13 @@
+{
+  "device_id": "ebe68bf20a45e83945l5q6",
+  "local_key": "MiPEx}<M:Zj@8<X!",
+  "ip": "192.168.1.170",
+  "version": 3.3,
+  "status": "SUCCESS",
+  "response": {
+    "dps": {
+      "108": 3088,
+      "120": false
+    }
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "apk_search": {
+    "keys": [
+      "c0e247e227e68497",
+      "72a6dee2d2b15b05",
+      "4aaaaaaaaaaaaaaa",
+      "efff6c1fd4b9e2e4",
+      "bcaaaaaaaaaaaaaa",
+      "00ffffffffffffff",
+      "2222222222222222",
+      "0001000000000000",
+      "0100000000000000",
+      "acaaaaaaaaaaaaaa",
+      "4cfaaaaaaaaaaaaa",
+      "baaaaaaaaaaaaaaa",
+      "0c00000000000000",
+      "daaaaaaaaaaaaaaa",
+      "0000000000000000",
+      "0123456789abcdef",
+      "1111111111111111",
+      "aaaaaaaaaaaaaaad",
+      "aaaaaaaaaaaaaa3b",
+      "a1f28028ba4e22c1",
+      "ffffffffffffffff",
+      "caaaaaaaaaaaaaaa",
+      "aaaaaaaaaaaaaada",
+      "d8448f83dfab98ab",
+      "0daaaaaaaaaaaaaa",
+      "ccaaaaaaaaaaaaaa",
+      "0baaaaaaaaaaaaaa",
+      "f52f0700b64f1b9e",
+      "0005000000000000",
+      "2c3d7caaaaaaaaaa",
+      "ffffffffff007f15",
+      "aaaaaaaaaaaaaaaa",
+      "cbaaaaaaaaaaaaaa",
+      "0800010000000000",
+      "f3743c338999d61c",
+      "1800000000000000",
+      "8aaaaaaaaaaaaaaa",
+      "958643f347459701",
+      "aaaaaaaaaaaaaaac",
+      "0aaaaaaaaaaaaaaa",
+      "020106030200ff12",
+      "faaaaaaaaaaaaaaa",
+      "f8baaaaaaaaaaaaa",
+      "1cfaffe0e37ae27b",
+      "aeaaaaaaaaaaaaaa",
+      "bcba4d3530ea7980",
+      "c9f705a45879373c",
+      "bb0c497f68293756",
+      "0101000000000000"
+    ],
+    "contexts": [
+      {
+        "key": "0123456789abcdef",
+        "file": "sources/com/inkbird/inkbirdapp/base/utils/BbqDataUtils.java",
+        "type": "quoted hex string",
+        "context": "0}]\";\n    private static final char[] hexArray = \"0123456789abcdef\".toCharArray();\n    public static final int[] CHART_LINE_COLORS = {-42457, -869352,"
+      },
+      {
+        "key": "ffffffffffffffff",
+        "file": "sources/com/inkbird/inkbirdapp/ota/phy/otalib/utils/BleUtils.java",
+        "type": "quoted hex string",
+        "context": "32);\n        if (\"FFFFFFFF\".equals(substring) && \"FFFFFFFFFFFFFFFF\".equals(substring3)) {\n            byte[] parseHexString = HexString.parseHexString"
+      },
+      {
+        "key": "020106030200ff12",
+        "file": "sources/com/inkbird/inkbirdapp/device/bgbt1x/model/BBQ1xModel.java",
+        "type": "quoted hex string",
+        "context": "bstring(0, 52);\n        if (substring.startsWith(\"020106030200ff12\")) {\n            String substring2 = substring.substring(24);\n            if (subst"
+      },
+      {
+        "key": "0123456789abcdef",
+        "file": "sources/com/inkbird/inkbirdapp/device/smoker/utils/SmokerDataUtils.java",
+        "type": "quoted hex string",
+        "context": "ils {\n    private static final char[] hexArray = \"0123456789abcdef\".toCharArray();\n\n    public static String bytesToHex(byte[] bArr) {\n        char[] "
+      },
+      {
+        "key": "0000000000000000",
+        "file": "sources/com/inkbird/inkbirdapp/device/ibsm2sbt/expands/StringExpandedFuncKt.java",
+        "type": "quoted hex string",
+        "context": "\n            return sb;\n        }\n        return \"0000000000000000\";\n    }\n\n    public static final String base64ToHexStr(String str) {\n        Intrin"
+      },
+      {
+        "key": "0123456789abcdef",
+        "file": "sources/com/inkbird/inkbirdapp/device/ibsm2sbt/expands/ExpandedFunctionKt.java",
+        "type": "quoted hex string",
+        "context": " (byte) StringsKt.indexOf$default((CharSequence) \"0123456789ABCDEF\", c, 0, false, 6, (Object) null);\n    }\n\n    public static final double FToC(double"
+      },
+      {
+        "key": "0800010000000000",
+        "file": "sources/com/inkbird/inkbirdapp/device/ibsm1s/iht20r/activity/Iht20rAlarmHistoryActivity.java",
+        "type": "quoted hex string",
+        "context": "nd(\"115\", StringUtils.intToHex2(this.chNum, 2) + \"0800010000000000\" + new SimpleDateFormat(\"yyMMdd\").format(Long.valueOf(System.currentTimeMillis() + "
+      },
+      {
+        "key": "ffffffffffffffff",
+        "file": "sources/com/inkbird/inkbirdapp/device/ibsm1s/iht20r/activity/Iht20rTrendChartActivity.java",
+        "type": "quoted hex string",
+        "context": "= str.substring(i2, i << 4);\n                if (\"ffffffffffffffff\".equals(substring)) {\n                    return;\n                }\n               "
+      },
+      {
+        "key": "ffffffffffffffff",
+        "file": "sources/com/inkbird/inkbirdapp/device/ibsm1s/iht20r/activity/Iht20rTrendChartActivity.java",
+        "type": "quoted hex string",
+        "context": "= str.substring(i2, i << 4);\n                if (\"ffffffffffffffff\".equals(substring)) {\n                    return;\n                }\n               "
+      },
+      {
+        "key": "ffffffffffffffff",
+        "file": "sources/com/inkbird/inkbirdapp/device/ibsm1s/iht20r/activity/Iht20rTrendChartActivity.java",
+        "type": "quoted hex string",
+        "context": "= str.substring(i2, i << 4);\n                if (\"ffffffffffffffff\".equals(substring)) {\n                    return;\n                }\n               "
+      },
+      {
+        "key": "ffffffffffffffff",
+        "file": "sources/com/inkbird/inkbirdapp/device/ibsm1s/iht20r/activity/Iht20rTrendHistoryActivity.java",
+        "type": "quoted hex string",
+        "context": "= str.substring(i2, i << 4);\n                if (\"ffffffffffffffff\".equals(substring)) {\n                    return;\n                }\n               "
+      },
+      {
+        "key": "ffffffffffffffff",
+        "file": "sources/com/inkbird/inkbirdapp/device/ibsm1s/iht20r/activity/Iht20rTrendHistoryActivity.java",
+        "type": "quoted hex string",
+        "context": "= str.substring(i2, i << 4);\n                if (\"ffffffffffffffff\".equals(substring)) {\n                    return;\n                }\n               "
+      },
+      {
+        "key": "0800010000000000",
+        "file": "sources/com/inkbird/inkbirdapp/device/ibsm1s/security/activity/GateDeviceActivity.java",
+        "type": "quoted hex string",
+        "context": "intToHex2(this.ibsM1sDeviceBean.getChNum(), 2) + \"0800010000000000\" + new SimpleDateFormat(\"yyMMdd\").format(Long.valueOf(System.currentTimeMillis() + "
+      },
+      {
+        "key": "0800010000000000",
+        "file": "sources/com/inkbird/inkbirdapp/device/ibsm1s/security/activity/WaterDeviceActivity.java",
+        "type": "quoted hex string",
+        "context": "intToHex2(this.ibsM1sDeviceBean.getChNum(), 2) + \"0800010000000000\" + new SimpleDateFormat(\"yyMMdd\").format(Long.valueOf(System.currentTimeMillis() + "
+      }
+    ]
+  },
+  "algorithmic": {
+    "keys": [
+      "a0a82c7798bc49b3",
+      "29c4cd654154f5b6",
+      "cc9c5ffb21fdaf9e",
+      "b4cdc885046c2999",
+      "e38406b5049e625e",
+      "3de490317cb81588",
+      "14534ce2018b09c5",
+      "7b644123111408bd",
+      "b7eb1a3cb9b13e87",
+      "6febdac6321084ae",
+      "f1d4d26348a1f8e5",
+      "ae4c46e77a4201f2",
+      "c964c3093bdb1b7d",
+      "f23fa0c9e245737e",
+      "e81337ebe601df55",
+      "6f29903f2f99efe2",
+      "f12ddac4182611ba",
+      "bd7aaa6ba89d6232",
+      "48ff3f0655ba38e5",
+      "0c6b2f49c6976dde",
+      "2e00381e2e9b70f5",
+      "700f9102db69502f",
+      "3c01529a9c88a25e",
+      "1ec9c99247adb974",
+      "a2b02773dec5eedf",
+      "973202edfb1eb878",
+      "4ebc142d8a39d1e0",
+      "a3c8a4f8610cb7e2",
+      "1487af1351080e21",
+      "4aec92cc4e30e5a7",
+      "76be3d01c2190dc9",
+      "dac11785db799a33",
+      "af876f4f3558ff76",
+      "670b8c1983a47b3e",
+      "3b2687ca693a57c1",
+      "867cde535f636888",
+      "c0fe921a5f67bb92",
+      "34bbda94acb6ede1",
+      "0cebdf3b433a165e",
+      "f74708c1b9bae7db",
+      "8011d3e007a99fae",
+      "aa561545550a5b3b",
+      "832896e5a9a83d1d",
+      "f39cd47cc9b729e9",
+      "a8eb2dcba27c2d94",
+      "251058b2fe92d71d",
+      "4016064b39c10125",
+      "8a6825e0ac0656c7",
+      "06392372872c6276",
+      "068092eb1a821788"
+    ]
+  },
+  "data_patterns": {
+    "ClassicsHeader": [
+      "sources/com/inkbird/inkbirdapp/home/widget/MClassicsHeader.java"
+    ],
+    "userManual_": [
+      "sources/com/inkbird/inkbirdapp/config/wifi/common/activity/UserManualActivity.java"
+    ],
+    "del_passageway": [
+      "sources/com/inkbird/inkbirdapp/device/ibsp02rw/presenter/Ibsp02rwRemovePresenter.java"
+    ]
+  }
+}
