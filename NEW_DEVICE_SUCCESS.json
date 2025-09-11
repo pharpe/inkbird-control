@@ -1,0 +1,14 @@
+{
+  "device_id": "ebc0610b72579615a2k0tj",
+  "local_key": "A98c$I}yH-S]T2f*",
+  "ip": "192.168.1.130",
+  "version": 3.4,
+  "mac": "D8-C8-0C-EB-02-3C",
+  "status": "SUCCESS",
+  "response": {
+    "dps": {
+      "108": 0,
+      "120": false
+    }
+  }
+}
